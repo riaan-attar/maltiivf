@@ -1,0 +1,60 @@
+/* How it works: centred title with side rules, four steps joined by arrows (matches the sample) */
+.how {
+  position: relative;
+  padding-block: clamp(3.5rem, 6vw, 6.5rem);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+}
+
+.how__title {
+  display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 2vw, 2rem);
+  text-align: center; font-size: var(--fs-h2);
+}
+.how__title::before, .how__title::after {
+  content: ''; flex: 1 1 0; max-width: 14rem; height: 1px;
+  background: var(--plum); opacity: .45;
+}
+
+.how__list {
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2rem clamp(1.5rem, 3vw, 4rem);
+}
+.how__step {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.how__badge {
+  display: grid; place-items: center;
+  width: 5.5rem; height: 5.5rem; border-radius: 50%;
+  background: var(--blush); color: var(--plum);
+  box-shadow: 0 0 0 .5rem rgba(248, 229, 236, .45);
+}
+.how__badge svg { width: 2.5rem; height: 2.5rem; }
+.how__step-title {
+  margin-top: 1.4rem;
+  font-family: var(--sans); font-weight: 500; font-size: 1.05rem; line-height: 1.35;
+  letter-spacing: 0; color: var(--heading);
+}
+.how__text {
+  margin-top: .5rem; max-width: 14rem;
+  font-size: var(--fs-small); line-height: 1.55; color: var(--muted);
+}
+
+/* arrow sits in the gap, level with the badge centre */
+.how__arrow {
+  position: absolute; top: 2.75rem; left: 100%;
+  width: clamp(1.5rem, 3vw, 4rem);
+  display: grid; place-items: center;
+  transform: translateY(-50%);
+  color: var(--plum);
+}
+.how__arrow svg { width: 1.6rem; height: 1.6rem; }
+
+@media (max-width: 900px) {
+  .how__list { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
+  .how__arrow { display: none; }
+}
+@media (max-width: 520px) {
+  .how__list { grid-template-columns: 1fr; }
+  .how__title::before, .how__title::after { max-width: 2.5rem; }
+}

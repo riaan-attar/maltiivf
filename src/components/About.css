@@ -1,0 +1,44 @@
+/* About: copy left, rounded lounge photo right (matches the sample) */
+.about { background: var(--paper); padding-block: clamp(3rem, 5vw, 4.5rem) 0; overflow: hidden; }
+
+.about__grid {
+  display: grid; grid-template-columns: 45fr 55fr;
+  gap: clamp(2rem, 4vw, 4rem); align-items: center;
+}
+
+.about__copy { position: relative; padding-block: 1rem 2.5rem; }
+.about__copy > :not(.about__leaf) { position: relative; z-index: 1; }
+
+/* faint pink leaf behind the text, bottom-right */
+.about__leaf {
+  position: absolute; right: 0; bottom: 0; z-index: 0;
+  width: clamp(6rem, 9vw, 9rem); height: auto;
+  color: var(--rose); fill: var(--rose); opacity: .25;
+  pointer-events: none;
+}
+
+.about__title { font-size: var(--fs-h2); line-height: 1.1; max-width: 16ch; }
+.about__title em { color: var(--plum); }
+.about__body {
+  margin-top: 1.5rem; max-width: 30rem;
+  font-size: var(--fs-lead); line-height: 1.6; color: var(--ink);
+}
+.about__cta { margin-top: 2rem; }
+
+.about__media {
+  border-radius: 1.25rem; overflow: hidden; aspect-ratio: 16 / 9;
+  background: var(--blush);
+  box-shadow: 0 1.5rem 3rem rgba(74, 26, 64, .12);
+}
+.about__media img, .about__media .photo-placeholder {
+  width: 100%; height: 100%; object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__copy { padding-bottom: 1rem; }
+  .about__title { max-width: none; }
+}
+@media (max-width: 480px) {
+  .about__cta { width: 100%; }
+}

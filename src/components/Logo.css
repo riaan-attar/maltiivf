@@ -1,0 +1,12 @@
+.logo { display: inline-flex; flex-direction: column; line-height: 1; min-height: 2.75rem; justify-content: center; }
+.logo__word {
+  position: relative; display: inline-flex; align-items: flex-start;
+  font: 400 2.4rem/1 var(--serif); letter-spacing: -0.02em; color: var(--plum);
+}
+.logo__heart { width: 1.05rem; height: 1.05rem; margin-left: .1rem; margin-top: -.1rem; fill: var(--rose); }
+.logo__sub {
+  margin-top: .35rem; font: 600 .62rem/1 var(--sans);
+  letter-spacing: .32em; text-transform: uppercase; color: var(--muted);
+}
+.logo--light .logo__word { color: var(--cream); }
+.logo--light .logo__sub { color: rgba(246, 237, 228, .7); }
